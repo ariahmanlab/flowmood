@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 262 83% 58%;
+    --radius: 0.5rem;
+
+    /* Node colors */
+    --node-input: 142 76% 36%;
+    --node-image: 262 83% 58%;
+    --node-video: 330 81% 60%;
+    --node-audio: 199 89% 48%;
+    --node-output: 38 92% 50%;
+
+    /* Handle colors */
+    --handle-text: 142 76% 36%;
+    --handle-image: 262 83% 58%;
+    --handle-video: 330 81% 60%;
+    --handle-audio: 199 89% 48%;
+    --handle-number: 38 92% 50%;
+    --handle-any: 0 0% 50%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 213 31% 91%;
+    --primary: 263 70% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 222 47% 11%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --ring: 263 70% 50%;
+
+    /* Node colors - darker variants */
+    --node-input: 142 70% 45%;
+    --node-image: 263 70% 50%;
+    --node-video: 330 75% 55%;
+    --node-audio: 199 80% 50%;
+    --node-output: 38 85% 55%;
+
+    /* Handle colors - darker variants */
+    --handle-text: 142 70% 45%;
+    --handle-image: 263 70% 50%;
+    --handle-video: 330 75% 55%;
+    --handle-audio: 199 80% 50%;
+    --handle-number: 38 85% 55%;
+    --handle-any: 0 0% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+}
+
+/* React Flow customization */
+.react-flow__node {
+  @apply !rounded-lg !border-2 !shadow-lg;
+}
+
+.react-flow__node.selected {
+  @apply !border-primary !shadow-primary/20 !shadow-xl;
+}
+
+.react-flow__handle {
+  @apply !w-3 !h-3 !border-2 !border-background;
+}
+
+.react-flow__edge-path {
+  @apply !stroke-2;
+}
+
+.react-flow__background {
+  @apply !bg-background;
+}
+
+.react-flow__minimap {
+  @apply !bg-card !border !border-border !rounded-lg;
+}
+
+.react-flow__controls {
+  @apply !bg-card !border !border-border !rounded-lg !shadow-lg;
+}
+
+.react-flow__controls-button {
+  @apply !bg-card !border-border hover:!bg-accent;
+}
+
+.react-flow__controls-button svg {
+  @apply !fill-foreground;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+/* Animation for node execution */
+@keyframes node-executing {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px hsl(var(--primary) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
+  }
+}
+
+.node-executing {
+  animation: node-executing 1.5s infinite;
+}
